@@ -418,21 +418,24 @@ footer{font-size:12px;letter-spacing:.14em;color:var(--muted);text-align:center}
     </div>
     <div class="recipe-body">
       <div class="block">
-        <h3>2か所を入れると、指示文ができます</h3>
-        <p>動画のステップ2と同じです。入れるのは、<b>発信するジャンル</b>と、<b>どんなことを投稿するか</b>の2か所だけ。下の欄に入れると、Claudeに貼る指示文が自動で書き換わります。</p>
+        <h3>5か所を入れると、指示文ができます</h3>
+        <p>動画のステップ2で使った指示文です。入れるのは、<b>ジャンル・発信内容・届けたい相手・コンセプト・雰囲気</b>の5か所。下の欄に入れると、Claudeに貼る指示文が自動で書き換わります。きれいに書けなくても大丈夫。思いついた言葉をそのまま入れてくださいね。</p>
         <div class="form">
-          <label>発信するジャンル<input type="text" id="pf-genre" placeholder="例：暮らし" autocomplete="off"></label>
-          <label>どんなことを投稿するか<input type="text" id="pf-what" placeholder="例：家事がラクになった道具と、片付けのコツ" autocomplete="off"></label>
+          <label>ジャンル<input type="text" id="pf-genre" placeholder="例：暮らし" autocomplete="off"></label>
+          <label>発信内容<input type="text" id="pf-what" placeholder="例：家事をラクにしてくれた便利な道具と、片付けのコツ" autocomplete="off"></label>
+          <label>ターゲット（届けたい相手）<input type="text" id="pf-target" placeholder="例：家事や片付けに追われて、自分の時間がなかなか取れない30〜50代の女性" autocomplete="off"></label>
+          <label>コンセプト<input type="text" id="pf-concept" placeholder="例：家事の負担を減らして、毎日の暮らしに時間と心のゆとりをつくる" autocomplete="off"></label>
+          <label>雰囲気<input type="text" id="pf-mood" placeholder="例：親しみやすく、やさしい、ナチュラルな印象" autocomplete="off"></label>
         </div>
         <div class="prompt">
           <div class="prompt-head"><span>プロフィール用の指示文</span><button class="copy" type="button" data-target="pf-prompt">コピーする</button></div>
           <pre id="pf-prompt" tabindex="0"></pre>
         </div>
         <ol class="method">
-          <li><span>Claudeのアプリで、新しいチャットを開きます。</span></li>
+          <li><span>Claudeで、新しいチャットを開きます。</span></li>
           <li><span>コピーした指示文を貼って、送信します。</span></li>
           <li><span>候補が3つ出てくるので、いちばん自分らしいものを選んで、気になるところを自分の言葉に少し直します。</span></li>
-          <li><span>スレッズのプロフィール画面で「プロフィールを編集」を開いて、貼り付けて保存したら完成です。</span></li>
+          <li><span>スレッズの「プロフィールを編集」から自己紹介の欄に貼り付けて、「完了」を押したら完成です。</span></li>
         </ol>
       </div>
       <div class="block">
@@ -470,8 +473,9 @@ footer{font-size:12px;letter-spacing:.14em;color:var(--muted);text-align:center}
             </div>
             <input type="text" id="genre-other" placeholder="ジャンルを入力（例：料理）" autocomplete="off" hidden>
           </fieldset>
-          <label>② 楽天アフィリエイトのリンク<input type="url" id="link" placeholder="https://hb.afl.rakuten.co.jp/…" autocomplete="off" inputmode="url"></label>
-          <p class="small hint" id="link-hint" hidden>※ 楽天アフィリエイトのリンクではないようです。楽天アフィリエイトの「商品リンク」で作ったリンクを貼ってくださいね。</p>
+          <label>② 楽天アフィリエイトのリンク<input type="url" id="link" placeholder="https://a.r10.to/…" autocomplete="off" inputmode="url"></label>
+          <p class="small">楽天アフィリエイトで商品の「商品リンク作成」を押し、「リンクタイプを選択する」で<b>「短縮URL」</b>を選んでコピーしたリンクを貼ります。</p>
+          <p class="small hint" id="link-hint" hidden></p>
           <fieldset>
             <legend>③ 型を選ぶ</legend>
             <div class="types" role="radiogroup">
@@ -610,25 +614,26 @@ footer{font-size:12px;letter-spacing:.14em;color:var(--muted);text-align:center}
     copyText(el.textContent,btn,btn.dataset.msg||'コピーしました。Claudeのチャット欄に貼り付けてください');
   });
 
-  /* ---------- STEP1：プロフィール用の指示文 ---------- */
+  /* ---------- STEP1：プロフィール用の指示文（2026-12-05：動画の収録で使った指示文） ---------- */
+  var PF=[['pf-genre','ジャンル'],['pf-what','発信内容'],['pf-target','ターゲット'],['pf-concept','コンセプト'],['pf-mood','雰囲気']];
   function pfPrompt(){
-    var g=$('pf-genre').value.trim()||'【ジャンル】',w=$('pf-what').value.trim()||'【どんなことを投稿するか】';
+    var info=PF.map(function(p){return '・'+p[1]+'：'+($(p[0]).value.trim()||'【'+p[1]+'】')}).join('\n');
     $('pf-prompt').textContent=
-'あなたは、スレッズのプロフィール作りを手伝うアシスタントです。\n'+
-'下の内容をもとに、スレッズのプロフィール文の候補を3つ作ってください。\n\n'+
-'【発信するジャンル】\n'+g+'\n\n'+
-'【どんなことを投稿するか】\n'+w+'\n\n'+
-'【入れてほしいこと】\n'+
-'・どんなことを投稿している人なのか\n'+
-'・フォローした人に、どんないいことがあるのか\n\n'+
-'【守ってほしいこと】\n'+
-'・3〜4行の短い文章にする\n'+
-'・話し言葉で、やわらかい雰囲気にする\n'+
-'・実績や数字は、私が伝えたもの以外は書かない\n'+
-'・3つの候補は、それぞれ雰囲気を変える\n\n'+
-'最後に、「呼んでほしい名前｜何を発信している人か」の形で、表示名の案も3つ出してください。名前の部分は【名前】と空けておいてください。';
+'これからThreadsで情報発信を始めるので、思わずフォローしたくなるプロフィールを作成してください。\n\n'+
+'【アカウント情報】\n'+info+'\n\n'+
+'【作成してほしいもの】\n'+
+' プロフィール文：3パターン\n'+
+'・Threadsにそのまま使える短い文章\n'+
+'・1行目で「誰に向けたアカウントなのか」が伝わる\n'+
+'・'+($('pf-genre').value.trim()||'【ジャンル】')+'に関する悩みに共感する\n'+
+'・どんな情報を発信しているのか具体的に伝える\n'+
+'・フォローすると得られるメリットを明確にする\n'+
+'・適度に絵文字や記号を使い、読みやすくする\n\n'+
+'【重要なポイント】\n'+
+'単に「〇〇を紹介しています」と説明するのではなく、「このアカウントをフォローすると、毎日がラクになりそう！楽しくなりそう！」と感じてもらえるプロフィールにしてください。\n\n'+
+'ありきたりな表現を避け、親しみやすさと実用性が伝わる文章にしてください。';
   }
-  ['pf-genre','pf-what'].forEach(function(id){$(id).addEventListener('input',pfPrompt)});
+  PF.forEach(function(p){$(p[0]).addEventListener('input',pfPrompt)});
   pfPrompt();
 
   /* ---------- STEP2：投稿を作る指示文（2026-12-05 第4版：いただいた指示文の要件をもとに、文はすべて書き起こし） ---------- */
@@ -693,7 +698,10 @@ HONBUN[type]+'\n'+
   }
   function update(){
     var link=postPrompt();
-    $('link-hint').hidden=!link||/rakuten/i.test(link);
+    var hint=$('link-hint'),msg='';
+    if(link&&/item\.rakuten\.co\.jp|search\.rakuten\.co\.jp|www\.rakuten\.co\.jp/i.test(link))msg='※ これは楽天の商品ページのアドレスです。このままだと、売れても紹介料がつきません。楽天アフィリエイトの「商品リンク作成」→「短縮URL」でコピーしたリンクを貼ってください。';
+    else if(link&&!/r10\.to|afl\.rakuten/i.test(link))msg='※ 楽天アフィリエイトのリンクではないようです。「商品リンク作成」→「短縮URL」でコピーしたリンクを貼ってくださいね。';
+    hint.textContent=msg;hint.hidden=!msg;
     if(link)$('make-hint').hidden=true;
   }
   $('link').addEventListener('input',update);
